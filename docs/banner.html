@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Source of docs/banner.jpg (1280x720) and docs/social-preview.jpg (1280x640).
+     Render with scripts/build-banner.sh. Open as banner.html?h=640 for the social preview. -->
+<meta charset="utf-8">
+<style>
+  :root { --h: 720px; --accent: #b46cff; }
+  html, body { margin: 0; background: #0a0d14; }
+  body { width: 1280px; height: var(--h); position: relative; overflow: hidden;
+         font-family: "Helvetica Neue", Arial, sans-serif; color: #fff; }
+  .kicker { position: absolute; left: 88px; top: calc(var(--h) * .208); font-size: 24px; font-weight: 600;
+            letter-spacing: .28em; color: var(--accent); }
+  .title { position: absolute; left: 84px; top: calc(var(--h) * .257); font: 700 128px/1 "Charter", "Iowan Old Style", Georgia, serif; }
+  .bar { position: absolute; left: 88px; top: calc(var(--h) * .479); width: 126px; height: 7px; background: var(--accent); }
+  .sub { position: absolute; left: 88px; top: calc(var(--h) * .52); font-size: 34px; line-height: 1.32; width: 520px; color: #e6e9f2; }
+  .foot { position: absolute; left: 88px; right: 88px; bottom: 48px; display: flex; align-items: center; gap: 18px;
+          font: 600 40px "Charter", Georgia, serif; letter-spacing: .12em; }
+  .foot i { flex: 1; height: 2px; background: #8d94a6; opacity: .6; }
+  .foot b { color: var(--accent); font-size: 26px; }
+  .frame { position: absolute; inset: 32px; border: 2px solid rgba(141, 148, 166, .7); border-radius: 30px; }
+  .corner { position: absolute; width: 12px; height: 12px; background: var(--accent); transform: rotate(45deg); }
+  svg { position: absolute; left: 0; top: 0; }
+</style>
+<svg width="1280" height="720" viewBox="0 0 1280 720" id="art">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7b3fe4" stop-opacity=".40"/><stop offset="1" stop-color="#7b3fe4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5ecb"/><stop offset=".5" stop-color="#b46cff"/><stop offset="1" stop-color="#4fb8ff"/></linearGradient>
+    <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fe0c1"/><stop offset=".5" stop-color="#7d8bff"/><stop offset="1" stop-color="#ff5ecb"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    <radialGradient id="cap" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2a3042"/><stop offset="1" stop-color="#0e1119"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0a0d14"/>
+  <ellipse cx="930" cy="360" rx="470" ry="330" fill="url(#glow)"/>
+  <!-- two joystick rings -->
+  <g id="rings">
+    <g filter="url(#blur)" opacity=".85">
+      <circle cx="830" cy="340" r="112" fill="none" stroke="url(#g1)" stroke-width="30"/>
+      <circle cx="1100" cy="340" r="112" fill="none" stroke="url(#g2)" stroke-width="30"/>
+    </g>
+    <circle cx="830" cy="340" r="112" fill="none" stroke="url(#g1)" stroke-width="26"/>
+    <circle cx="1100" cy="340" r="112" fill="none" stroke="url(#g2)" stroke-width="26"/>
+    <circle cx="830" cy="340" r="70" fill="url(#cap)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <circle cx="1100" cy="340" r="70" fill="url(#cap)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <circle cx="830" cy="340" r="30" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+    <circle cx="1100" cy="340" r="30" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+  </g>
+  <!-- saved colours -->
+  <g id="dots" stroke="#fff" stroke-width="3">
+    <circle cx="855" cy="530" r="20" fill="#ff5ecb"/><circle cx="910" cy="530" r="20" fill="#b46cff"/>
+    <circle cx="965" cy="530" r="20" fill="#4fb8ff"/><circle cx="1020" cy="530" r="20" fill="#4fe0c1"/>
+    <circle cx="1075" cy="530" r="20" fill="#ffd45e"/><circle cx="1130" cy="530" r="20" fill="#ff7a5e"/>
+  </g>
+</svg>
+<div class="frame"></div>
+<i class="corner" style="left:26px;top:26px"></i><i class="corner" style="right:26px;top:26px"></i>
+<i class="corner" style="left:26px;bottom:26px"></i><i class="corner" style="right:26px;bottom:26px"></i>
+<div class="kicker">ROG XBOX ALLY</div>
+<div class="title">Ally RGB</div>
+<div class="bar"></div>
+<div class="sub">Pick the colour and brightness of the joystick rings.</div>
+<div class="foot"><i></i><b>&#9670;</b> tpnx <b>&#9670;</b><i></i></div>
+<script>
+  // social preview: same artwork in a 640 px tall canvas
+  const h = new URLSearchParams(location.search).get("h");
+  if (h) {
+    document.documentElement.style.setProperty("--h", h + "px");
+    const art = document.getElementById("art");
+    art.setAttribute("height", h);
+    art.setAttribute("viewBox", "0 40 1280 " + h);
+    art.querySelector("rect").setAttribute("y", "40");
+  }
+</script>
