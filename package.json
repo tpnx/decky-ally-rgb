@@ -1,8 +1,11 @@
 {
   "name": "decky-ally-rgb",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Joystick ring colour and brightness for the ROG (Xbox) Ally (Decky plugin).",
-  "repository": {"type": "git", "url": "git+https://github.com/tpnx/decky-ally-rgb.git"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tpnx/decky-ally-rgb.git"
+  },
   "type": "module",
   "scripts": {
     "build": "rollup -c",
