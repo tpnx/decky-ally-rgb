@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the frontend
+        run: pnpm build
+
+      - name: Check the Python backend
+        run: python3 -m py_compile main.py
+
+      - name: Package the plugin
+        run: |
+          mkdir -p out/decky-ally-rgb/dist
+          cp plugin.json package.json main.py LICENSE README.md out/decky-ally-rgb/
+          cp dist/index.js out/decky-ally-rgb/dist/
+          cd out && zip -r ../decky-ally-rgb.zip decky-ally-rgb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decky-ally-rgb
+          path: decky-ally-rgb.zip

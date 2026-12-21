@@ -1,0 +1,11 @@
+{
+  "name": "Ally RGB",
+  "author": "tpnx",
+  "flags": ["_root"],
+  "api_version": 1,
+  "publish": {
+    "tags": ["rgb", "root"],
+    "description": "Joystick ring colour and brightness for the ROG (Xbox) Ally.",
+    "image": "https://raw.githubusercontent.com/tpnx/decky-ally-rgb/main/docs/banner.jpg"
+  }
+}
